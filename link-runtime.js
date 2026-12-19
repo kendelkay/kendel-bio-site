@@ -189,20 +189,21 @@
     if (!doc || doc.getElementById(STYLE_ID)) return;
     var css =
       "#" + OVERLAY_ID + "{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;" +
-      "justify-content:center;padding:24px;background:rgba(10,8,12,.72);backdrop-filter:blur(6px);" +
-      "-webkit-backdrop-filter:blur(6px);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}" +
-      "#" + OVERLAY_ID + " .lb-rt-card{width:100%;max-width:380px;background:#17141b;color:#f4f1f6;border:1px solid rgba(255,255,255,.12);" +
-      "border-radius:18px;padding:22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.5);}" +
-      "#" + OVERLAY_ID + " h2{margin:0 0 6px;font-size:17px;font-weight:600;}" +
-      "#" + OVERLAY_ID + " p{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:#c9c3d1;}" +
-      "#" + OVERLAY_ID + " .lb-rt-host{display:block;margin:0 0 16px;font-size:12px;word-break:break-all;color:#8f8a99;}" +
-      "#" + OVERLAY_ID + " button{display:block;width:100%;margin:8px 0 0;padding:13px 14px;border-radius:12px;" +
-      "font-size:14.5px;font-weight:600;border:1px solid transparent;cursor:pointer;}" +
-      "#" + OVERLAY_ID + " .lb-rt-primary{background:#f4f1f6;color:#17141b;}" +
-      "#" + OVERLAY_ID + " .lb-rt-secondary{background:transparent;color:#f4f1f6;border-color:rgba(255,255,255,.22);}" +
-      "#" + OVERLAY_ID + " .lb-rt-ghost{background:transparent;color:#9a94a4;border:0;font-weight:500;margin-top:4px;}" +
-      "#" + OVERLAY_ID + " .lb-rt-note{display:none;margin:12px 0 0;padding:10px 12px;border-radius:10px;background:rgba(120,225,160,.12);font-size:12.5px;line-height:1.45;color:#bfeccd;}" +
-      "#lb-rt-callout{position:fixed;top:calc(env(safe-area-inset-top, 0px) + 10px);right:12px;z-index:2147483002;display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;background:#f4f1f6;color:#17141b;font:700 13px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.45);animation:lbRtBounce 1.1s ease-in-out infinite;}" +
+      "justify-content:center;padding:24px;background:rgba(24,13,20,.58);backdrop-filter:blur(12px);" +
+      "-webkit-backdrop-filter:blur(12px);font-family:var(--lb-font,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif);}" +
+      "#" + OVERLAY_ID + " .lb-rt-card{width:100%;max-width:390px;background:rgba(255,248,251,.88);color:#2b2028;border:1px solid rgba(255,255,255,.82);" +
+      "border-radius:28px;padding:28px 22px 22px;box-shadow:0 24px 70px rgba(28,12,22,.42),0 0 34px rgba(245,166,203,.24);text-align:center;}" +
+      "#" + OVERLAY_ID + " h2{margin:0 0 10px;font-family:var(--lb-font-display,var(--lb-font));font-size:clamp(32px,9vw,42px);line-height:1.05;font-weight:400;letter-spacing:-.025em;}" +
+      "#" + OVERLAY_ID + " p{margin:0 auto 14px;max-width:320px;font-size:13.5px;line-height:1.55;color:#66545f;}" +
+      "#" + OVERLAY_ID + " .lb-rt-host{display:block;margin:0 0 18px;font-size:11.5px;word-break:break-all;color:#a08091;}" +
+      "#" + OVERLAY_ID + " button{display:block;width:100%;margin:9px 0 0;padding:13px 14px;border-radius:999px;" +
+      "font-family:var(--lb-font);font-size:14.5px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:transform 180ms ease,box-shadow 220ms ease,background 220ms ease;}" +
+      "#" + OVERLAY_ID + " button:active{transform:scale(.985);}" +
+      "#" + OVERLAY_ID + " .lb-rt-primary{background:rgba(255,255,255,.92);color:#2b2028;border-color:rgba(245,166,203,.58);box-shadow:0 8px 24px rgba(245,166,203,.26);}" +
+      "#" + OVERLAY_ID + " .lb-rt-secondary{background:rgba(255,255,255,.42);color:#4a3742;border-color:rgba(176,120,150,.28);}" +
+      "#" + OVERLAY_ID + " .lb-rt-ghost{background:transparent;color:#967888;border:0;font-weight:500;margin-top:5px;}" +
+      "#" + OVERLAY_ID + " .lb-rt-note{display:none;margin:13px 0 0;padding:10px 12px;border-radius:14px;background:rgba(245,166,203,.16);font-size:12.5px;line-height:1.45;color:#775167;}" +
+      "#lb-rt-callout{position:fixed;top:calc(env(safe-area-inset-top, 0px) + 10px);right:12px;z-index:2147483002;display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;background:rgba(255,248,251,.96);color:#2b2028;font:700 13px/1 var(--lb-font,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif);border:1px solid rgba(245,166,203,.55);box-shadow:0 10px 30px rgba(41,19,32,.36),0 0 18px rgba(245,166,203,.25);animation:lbRtBounce 1.1s ease-in-out infinite;}" +
       "#lb-rt-callout .lb-rt-arrow{font-size:16px;line-height:1;transform:translateY(-1px);}" +
       "@keyframes lbRtBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}";
     var el = doc.createElement("style");
@@ -355,7 +356,7 @@
   // Build tag. A build-less static page cannot embed its own git SHA at serve time
   // without a build step, so this is a manually-bumped tag mapped to a commit/PR in
   // the changelog; the authoritative SHA is in Vercel's deployment metadata.
-  var BUILD = "lr-diag-1";
+  var BUILD = "lr-kendel-blush-2";
   var diagState = { loaded: true, intercepted: 0, last: null };
 
   /** A snapshot of runtime execution state (safe to call anytime). */
