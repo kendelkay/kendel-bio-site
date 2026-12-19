@@ -20,10 +20,11 @@ protocol rejected with no overlay.
 
 ## Class B — Device Validation (manual QA, NOT auto-verifiable)
 
-Real in-app-browser rendering and OS-level browser handoff **cannot be truthfully
-verified off-device**. These must be run by a human before production launch. Use
-a debug build or append `?lbforce=` via `window.__LB_FORCE_ENV` only for staging;
-real devices need no override.
+Real OS-level browser handoff **cannot be truthfully verified off-device**. These
+must be run by a human before production launch. The screen itself can be forced
+for production visual QA with `?lrdebug=1&lbforce=instagram-ios` (also supports
+`instagram-android`, `facebook-ios`, and `tiktok-ios`). Real devices need no
+override. Programmatic tests may instead set `window.__LB_FORCE_ENV`.
 
 Expected outcome legend: **Native** = destination opens normally, no fallback ·
 **Escape/Fallback** = Chrome handoff (Android) or the fallback screen (iOS/other).
