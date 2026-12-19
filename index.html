@@ -4,7 +4,7 @@
   <!-- Config MUST load first: the whole page is rendered from window.SITE_CONFIG.
        Versioned (?v=) so config edits (e.g. new aliases) can't be served stale from
        browser/CDN cache — bump v on every config change. -->
-  <script src="config.js?v=21"></script>
+  <script src="config.js?v=22"></script>
 
   <!-- Link Runtime — the canonical owner of every outbound-navigation concern
        (destination validation, attribution, age-gate continuation, embedded-browser
@@ -257,7 +257,7 @@
       color: var(--lb-text);
       font-family: var(--lb-font-display, var(--lb-font));
       font-size: var(--lb-name-size);
-      line-height: 0.95;
+      line-height: var(--lb-name-lh, 0.95);
       font-weight: var(--lb-name-weight);
       letter-spacing: var(--lb-name-tracking);
       text-align: center;
