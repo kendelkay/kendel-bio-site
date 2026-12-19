@@ -32,13 +32,15 @@ window.SITE_CONFIG = {
              buttonBorder, accent, accentText
      font:   { family, weights }   (loaded from Google Fonts)
      emojiSet: name of the emoji personality used below (metadata for tooling) */
-  /* Branding: colors and Poppins unchanged. Name = editorial treatment:
-     same size, Poppins Light (300) instead of the ExtraBold it rendered at
-     (900 was requested but only 400–800 were loaded). Tracking eased from
-     -0.06em to -0.02em so the lighter name keeps ~98% of its previous width.
-     `weights` adds 300 to the default Google Fonts request. */
+  /* Branding: Poppins stays on the controls and supporting copy. The name uses
+     Parisienne as a soft handwritten signature: romantic and clearly cursive,
+     while remaining legible over the moving hero on narrow phones. */
   theme: {
-    font: { weights: "300;400;500;600;700;800" },
+    font: {
+      weights: "300;400;500;600;700;800",
+      display: "Parisienne",
+      displayWeights: "400",
+    },
     /* All six white buttons (4 main CTAs + 2 tip bubbles) share one 70%
        opaque fill (engine default 94%), Founder choice. Fill only: text,
        emoji, size, blur unchanged; hover still goes solid white. */
@@ -48,9 +50,10 @@ window.SITE_CONFIG = {
       buttonBgHover: "rgba(255,241,247,0.72)",
     },
     vars: {
-      "--lb-name-size": "min(90px, max(56px, 11vw), 14.2vw)", /* = old clamp, but keeps one line on 320px phones */
-      "--lb-name-weight": "300",
-      "--lb-name-tracking": "-0.02em",
+      "--lb-name-size": "min(96px, max(64px, 12vw), 17vw)",
+      "--lb-name-weight": "400",
+      "--lb-name-tracking": "-0.035em",
+      "--lb-name-lh": "1.08",
       /* Blush glow (#F5A6CB) on hover / press, buttons + tip bubbles. Diffused
          shadow only: no outline, no pulse, nothing at rest. Fades in 220ms,
          out 320ms; press is a brief, slightly stronger glow + tiny scale. */
