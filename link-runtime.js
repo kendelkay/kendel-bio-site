@@ -152,9 +152,25 @@
 
   var envProvider = null;
   function setEnvironmentProvider(p) { envProvider = p; }
+  function debugEnvironmentFromQuery() {
+    try {
+      var params = new URLSearchParams(root.location && root.location.search || "");
+      if (params.get("lrdebug") !== "1") return null;
+      var forced = params.get("lbforce");
+      if (forced === "instagram-ios") return { source: "instagram", platform: "ios", embedded: true };
+      if (forced === "instagram-android") return { source: "instagram", platform: "android", embedded: true };
+      if (forced === "facebook-ios") return { source: "facebook", platform: "ios", embedded: true };
+      if (forced === "tiktok-ios") return { source: "tiktok", platform: "ios", embedded: true };
+    } catch (e) {}
+    return null;
+  }
   function environment() {
     // A staging/QA override wins (a StaticEnvironmentProvider by another name).
     if (root.__LB_FORCE_ENV) return root.__LB_FORCE_ENV;
+    // URL forcing is accepted only with the explicit debug flag. It exists for
+    // production visual QA and never changes behavior for ordinary visitors.
+    var debugEnv = debugEnvironmentFromQuery();
+    if (debugEnv) return debugEnv;
     if (!envProvider) envProvider = uaEnvironmentProvider();
     return envProvider.current();
   }
