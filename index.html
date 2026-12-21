@@ -4,7 +4,7 @@
   <!-- Config MUST load first: the whole page is rendered from window.SITE_CONFIG.
        Versioned (?v=) so config edits (e.g. new aliases) can't be served stale from
        browser/CDN cache — bump v on every config change. -->
-  <script src="config.js?v=23"></script>
+  <script src="config.js?v=24"></script>
 
   <!-- Link Runtime — the canonical owner of every outbound-navigation concern
        (destination validation, attribution, age-gate continuation, embedded-browser
@@ -64,6 +64,11 @@
       if (font.display) {
         loadFont(font.display, font.displayWeights || '400;600;700;800;900', font.displayItalics === true);
         document.documentElement.style.setProperty('--lb-font-display', '"' + font.display + '", var(--lb-font)');
+      }
+      // Neutral utility type for platform-level copy (legal, referral helpers).
+      if (font.utility) {
+        loadFont(font.utility, font.utilityWeights || '400;500;600;700', false);
+        document.documentElement.style.setProperty('--lb-font-utility', '"' + font.utility + '", system-ui, sans-serif');
       }
     })();
   </script>
@@ -488,6 +493,8 @@
       color: var(--lb-text);
       text-align: center;
       text-decoration: none;
+      font-family: var(--lb-font-utility, system-ui, sans-serif);
+      font-style: normal;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: var(--lb-referral-tracking, normal);
@@ -525,6 +532,8 @@
       padding-top: var(--lb-footer-pt, 34px);
       padding-bottom: var(--lb-footer-pb, 8px);
       display: flex;
+      font-family: var(--lb-font-utility, system-ui, sans-serif);
+      font-style: normal;
       justify-content: center;
       gap: 8px;
       color: var(--lb-text-muted);
