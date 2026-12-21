@@ -178,10 +178,10 @@ window.SITE_CONFIG = {
       "--lb-refsig-pb": "0px",
       /* Terms | privacy text + separator at 60% white (was the 92% muted
          text), Founder choice: quieter than the buttons. Same size, spacing
-         and shadow; Powered by Midnight unchanged. Readability over the
+         and shadow. Readability over the
          bright footage relies on the existing text shadow. */
       "--lb-legal-color": "rgba(255,255,255,0.52)",
-      "--lb-legal-font": "8px",
+      "--lb-legal-font": "5.6px",
       /* Phones only (<=700px): quieter lower-section type. The header (name,
          socials) and desktop/iPad are untouched; /yt has its own layout. */
       "--lb-btn-font-mobile": "clamp(13px, 3.4vw, 15px)",
@@ -215,13 +215,14 @@ window.SITE_CONFIG = {
       "--lb-pay-display": "flex",
       "--lb-pay-bleed": "-8.14%",  /* same gutter allowance as the tip heading */
       "--lb-bubble-pad-x": "clamp(8px, calc(4.4vw - 8px), 16px)",
-      /* Permanent, non-clickable Midnight signature — same scale as Lexis. */
+      /* Permanent, non-clickable Midnight signature — deliberately quieter
+         than the Lexis treatment for Kendel's denser mobile composition. */
       "--lb-refsig-mt": "5px",
       "--lb-refsig-pb": "2px",
-      "--lb-refsig-pad": "3px 7px 2px",
-      "--lb-refsig-gap": "3px",
-      "--lb-refsig-font": "5px",
-      "--lb-refsig-spark": "5px",
+      "--lb-refsig-pad": "2.1px 4.9px 1.4px",
+      "--lb-refsig-gap": "2.1px",
+      "--lb-refsig-font": "3.5px",
+      "--lb-refsig-spark": "3.5px",
     },
     order: ["name", "socials", "spacer", "cta", "tipCard", "custom", "footer"],
   },
@@ -234,7 +235,6 @@ window.SITE_CONFIG = {
     instagram: { href: "https://www.instagram.com/Kendelkay/",  label: "IG" },
     x:         { href: "https://x.com/kendelkay",               label: "X" },
     tiktok:    { href: "https://www.tiktok.com/@Kendelkay",     label: "TT" },
-    snapchat:  { href: "https://www.snapchat.com/@kendel_kay",  label: "SC" },
   },
 
   /* Main call-to-action buttons. `ageGate: true` routes through the 18+ modal
@@ -353,10 +353,10 @@ window.SITE_CONFIG = {
           "--lb-footer-pb": "4px",
           "--lb-refsig-mt": "8px",
           "--lb-refsig-pb": "0px",
-          "--lb-refsig-font": "8px",
-          "--lb-refsig-pad": "4px 10px 3px",
-          "--lb-refsig-gap": "4px",
-          "--lb-refsig-spark": "8px",
+          "--lb-refsig-font": "5.6px",
+          "--lb-refsig-pad": "2.8px 7px 2.1px",
+          "--lb-refsig-gap": "2.8px",
+          "--lb-refsig-spark": "5.6px",
           /* Midnight link fills the whole (smaller) capsule as its tap area. */
           "--lb-refsig-hit-y": "4px",
           "--lb-refsig-hit-x": "10px",
