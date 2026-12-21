@@ -19,6 +19,11 @@ window.SITE_CONFIG = {
   /* Browser tab title + <h1> name (omit either to hide it) */
   pageTitle: "kendel kay",
   name: "Kendel Kay",
+  /* Wordmark traced as a vector from the Founder-supplied reference (the
+     typeface could not be identified). Alt text keeps the name accessible. */
+  nameImage: { src: "kendel-wordmark.svg?v=1", alt: "Kendel Kay" },
+  /* Decorative "|" between social labels (aria-hidden, outside tap areas). */
+  socialSeparator: "|",
 
   /* Funnel type: "exclusive" (NSFW, age-gated) or "clean" (SFW).
      "clean" structurally disables the age gate no matter what links request. */
@@ -32,70 +37,88 @@ window.SITE_CONFIG = {
              buttonBorder, accent, accentText
      font:   { family, weights }   (loaded from Google Fonts)
      emojiSet: name of the emoji personality used below (metadata for tooling) */
-  /* Editorial romance: a sweeping display script for Kendel's name, paired
-     with a restrained high-contrast italic for every supporting label. */
+  /* Founder-approved reference (Kendel's original mock): one dramatic
+     calligraphic wordmark (traced SVG, see nameImage), everything else in a
+     restrained high-contrast serif - uppercase + widely tracked for the
+     socials and buttons, delicate italic for the tagline. Cream text, thin
+     cream capsule outlines, transparent glass, no pink. */
   theme: {
     font: {
       family: "Cormorant Garamond",
       weights: "400;500;600;700",
-      italics: true,
-      style: "italic",
-      display: "Pinyon Script",
-      displayWeights: "400",
-      utility: "Poppins",
+      italics: true,          /* roman + italic (tagline) */
+      utility: "Poppins",     /* legal links only */
       utilityWeights: "400;500;600;700",
     },
-    /* All six white buttons (4 main CTAs + 2 tip bubbles) share one 70%
-       opaque fill (engine default 94%), Founder choice. Fill only: text,
-       emoji, size, blur unchanged; hover still goes solid white. */
     colors: {
-      buttonBg: "rgba(255,255,255,0.50)",
-      /* "Blush glass": hover = barely-pink frosted tint (was solid white). */
-      buttonBgHover: "rgba(255,241,247,0.72)",
+      text: "#F6EFE6",
+      textMuted: "rgba(246,239,230,0.92)",
+      buttonText: "#F6EFE6",
+      buttonBorder: "rgba(246,239,230,0.92)",
+      buttonBg: "rgba(255,250,244,0.07)",
+      buttonBgHover: "rgba(255,250,244,0.16)",
     },
     vars: {
-      "--lb-name-size": "clamp(72px, 19vw, 98px)",
-      "--lb-name-weight": "400",
-      "--lb-name-tracking": "-0.018em",
-      "--lb-name-lh": "1.02",
-      "--lb-name-style": "normal",
-      "--lb-btn-tracking": "0.045em",
-      "--lb-social-tracking": "0.22em",
-      "--lb-tip-title-tracking": "0.035em",
-      "--lb-bubble-tracking": "0.025em",
-      "--lb-referral-tracking": "0.06em",
-      /* Blush glow (#F5A6CB) on hover / press, buttons + tip bubbles. Diffused
-         shadow only: no outline, no pulse, nothing at rest. Fades in 220ms,
-         out 320ms; press is a brief, slightly stronger glow + tiny scale. */
+      /* Wordmark: ~80% of a phone's width (352px on a 440px iPhone, as in
+         the reference), capped on large screens. */
+      "--lb-mark-w": "min(80vw, 520px)",
+      "--lb-mark-shadow": "drop-shadow(0 1px 6px rgba(0,0,0,0.22))",
+      /* Social row: small uppercase serif, wide tracking, "IG | X | TT | SC". */
+      "--lb-social-weight": "500",
+      "--lb-social-transform": "uppercase",
+      "--lb-social-tracking": "0.26em",
+      "--lb-social-sep-weight": "300",
+      "--lb-social-sep-opacity": "0.85",
+      "--lb-social-shadow": "0 1px 4px rgba(0,0,0,0.35)",
+      /* Buttons + bubbles: uppercase serif, generous tracking, thin outline. */
+      "--lb-btn-weight": "500",
+      "--lb-btn-transform": "uppercase",
+      "--lb-btn-tracking": "0.16em",
+      "--lb-btn-border-w": "1.5px",
+      "--lb-btn-shadow": "none",
+      "--lb-btn-text-shadow": "0 1px 3px rgba(0,0,0,0.28)",
+      "--lb-glass-blur": "6px",
+      "--lb-bubble-weight": "500",
+      "--lb-bubble-transform": "uppercase",
+      "--lb-bubble-tracking": "0.1em",
+      "--lb-bubble-shadow": "none",
+      /* Tagline: delicate lowercase serif italic. */
+      "--lb-tip-title-weight": "400",
+      "--lb-tip-title-style": "italic",
+      "--lb-tip-title-tracking": "0.04em",
+      /* Cash App helper: small uppercase serif utility line (not cursive). */
+      "--lb-referral-font": "var(--lb-font)",
+      "--lb-referral-weight": "500",
+      "--lb-referral-transform": "uppercase",
+      "--lb-referral-tracking": "0.24em",
+      "--lb-referral-size": "11.5px",
+      /* Interaction: no pink. A faint cream light on hover/press keeps the
+         existing feedback (lift, press, tap handling) without a coloured glow. */
       "--lb-ease": "cubic-bezier(0.22, 0.61, 0.36, 1)",
       "--lb-anim-in": "220ms",
       "--lb-anim-out": "320ms",
-      /* Blush Glass V2: opt into the engine's glow recipes in #F5A6CB at 1.2x
-         intensity (every glow alpha +20%; radii unchanged). */
-      "--lb-glow-rgb": "245 166 203",
-      "--lb-glow-k": "1.25",
+      "--lb-glow-rgb": "255 246 236",
+      "--lb-glow-k": "0.45",
       "--lb-btn-glow": "var(--lb-glow-btn)",
       "--lb-btn-glow-active": "var(--lb-glow-btn-active)",
-      "--lb-btn-bg-active": "rgba(255,238,246,0.76)",
+      "--lb-btn-bg-active": "rgba(255,250,244,0.2)",
       "--lb-btn-press": "translateY(0) scale(0.985)",
       "--lb-bubble-hover-lift": "translateY(-1px)",
-      "--lb-bubble-bg-hover": "rgba(255,241,247,0.72)",
+      "--lb-bubble-bg-hover": "rgba(255,250,244,0.16)",
       "--lb-btn-glow-bubble": "var(--lb-glow-bubble)",
-      /* Social labels (ig / X / tt / sc): same blush glow on the glyph, a
-         faint pink tint and a 1.5px lift; no capsule, same 44px targets. */
       "--lb-social-glow": "var(--lb-glow-social)",
       "--lb-social-glow-active": "var(--lb-glow-social-active)",
-      "--lb-social-color-hover": "#ffeef6",
-      "--lb-social-lift": "translateY(-1.5px)",
+      "--lb-social-color-hover": "#ffffff",
+      "--lb-social-lift": "translateY(-1px)",
       "--lb-social-press": "translateY(-0.5px)",
       "--lb-bubble-press": "scale(0.98)",
-      "--lb-bubble-bg-active": "rgba(255,238,246,0.76)",
+      "--lb-bubble-bg-active": "rgba(255,250,244,0.2)",
       /* Social row: labels +5% (14 -> 14.7px). Each link is a >=44x44px tap
          target (glyph + 33px wide, boxes touching, never overlapping), so the
          visible glyph-to-glyph gap is a uniform 33px. The 44px-tall box
          overhangs the 21px row (-11.5px block margins): header layout and
          everything below it stay exactly where they were. */
-      "--lb-social-font": "14.7px",
+      "--lb-social-font": "13px",
       "--lb-social-gap": "0px",
       "--lb-social-pad-x": "16.5px",
       "--lb-social-hit": "44px",
@@ -157,29 +180,35 @@ window.SITE_CONFIG = {
       "--lb-legal-color": "rgba(255,255,255,0.60)",
       /* Phones only (<=700px): quieter lower-section type. The header (name,
          socials) and desktop/iPad are untouched; /yt has its own layout. */
-      "--lb-btn-font-mobile": "clamp(18px, 4.55vw, 20px)",
-      "--lb-tip-title-font-mobile": "clamp(15.5px, 3.8vw, 17px)",
-      "--lb-tip-title-lh-mobile": "22px",
-      "--lb-bubble-font-mobile": "clamp(14.5px, 3.55vw, 16px)",
+      "--lb-btn-font-mobile": "clamp(13px, 3.4vw, 15px)",
+      "--lb-tip-title-font-mobile": "clamp(16.5px, 4.3vw, 19px)",
+      "--lb-tip-title-lh-mobile": "24px",
+      "--lb-bubble-font-mobile": "clamp(10px, 2.8vw, 12.5px)",
+      /* Reference proportions on every screen: 54px capsules, 19px button
+         type and a 20px italic tagline on desktop/iPad. */
+      "--lb-btn-min-h": "54px",
+      "--lb-btn-font-desktop": "16px",
+      "--lb-tip-title-font": "20px",
+      "--lb-bubble-font": "12.5px",
       /* Equal-width capsules (Kendel's preference): all four main buttons share
          one width - 84% of the content column on phones, capped at 360px on
          wide screens - forming a centred column; labels stay centred inside.
          Side padding is only a minimum for very narrow screens. */
-      "--lb-btn-width": "min(84%, 360px)",
-      "--lb-btn-pad-x": "clamp(22px, 8.5vw, 38px)",
+      "--lb-btn-width": "min(84%, 320px)",
+      "--lb-btn-pad-x": "24px",
       /* Phones only (<=700px): still equal width, but sized by the content.
          One shared grid column = the longest label ("my amazon wishlist 💝")
          + its padding (+8px/side of breathing room); every button fills it.
          Desktop/iPad keep the approved 360px; /yt keeps its own CTA. */
       "--lb-links-cols-mobile": "fit-content(100%)",
-      "--lb-btn-width-mobile": "100%",
-      "--lb-btn-pad-x-mobile": "calc(clamp(22px, 8.5vw, 38px) + 8px)",
+      "--lb-btn-width-mobile": "min(calc(100vw - 48px), max(64vw, 280px))",
+      "--lb-btn-pad-x-mobile": "clamp(14px, 4.5vw, 22px)",
       /* Tip bubbles: fitted to their labels, centred side by side; padding
          scales with the screen so the pair fits on phones; they wrap to two
          rows only where both can't fit (e.g. 320px). */
       "--lb-pay-display": "flex",
       "--lb-pay-bleed": "-8.14%",  /* same gutter allowance as the tip heading */
-      "--lb-bubble-pad-x": "clamp(8px, calc(4.4vw - 6px), 20px)",
+      "--lb-bubble-pad-x": "clamp(8px, calc(4.4vw - 8px), 16px)",
     },
     order: ["name", "socials", "spacer", "cta", "tipCard", "custom", "footer"],
   },
@@ -189,10 +218,10 @@ window.SITE_CONFIG = {
      snapchat, reddit, telegram, onlyfans, fansly, website. A blank URL hides
      that platform. Provide `{ href, label, emoji, ariaLabel }` to customize. */
   socials: {
-    instagram: "https://www.instagram.com/Kendelkay/",
-    x:         "https://x.com/kendelkay",
-    tiktok:    "https://www.tiktok.com/@Kendelkay",
-    snapchat:  "https://www.snapchat.com/@kendel_kay",
+    instagram: { href: "https://www.instagram.com/Kendelkay/",  label: "IG" },
+    x:         { href: "https://x.com/kendelkay",               label: "X" },
+    tiktok:    { href: "https://www.tiktok.com/@Kendelkay",     label: "TT" },
+    snapchat:  { href: "https://www.snapchat.com/@kendel_kay",  label: "SC" },
   },
 
   /* Main call-to-action buttons. `ageGate: true` routes through the 18+ modal
@@ -211,7 +240,7 @@ window.SITE_CONFIG = {
     title: "make my day a little sweeter?",
     bubbles: [
       { text: "spoil me with matcha 🤍", href: "https://cash.app/$kendelkay/15" },
-      { text: "make me blush ☺️", href: "https://cash.app/$kendelkay" },
+      { text: "make me blush 😘", href: "https://cash.app/$kendelkay" },
     ],
     referral: { text: "new to cash app? start here ✨", href: "https://cash.app/app/3ZGKCKCW" },
   },
@@ -290,6 +319,8 @@ window.SITE_CONFIG = {
         order: ["name", "spacer", "cta", "footer"],
         vars: {
           /* Name: Poppins Light kept; ~49px on a 440px phone, 36px at 320px. */
+          /* Clean page: the same traced wordmark at signature scale. */
+          "--lb-mark-w": "min(62vw, 300px)",
           "--lb-name-size": "clamp(36px, 11.2vw, 50px)",
           "--lb-name-tracking": "0.01em",
           "--lb-name-mt": "clamp(14px, 3.5svh, 32px)",

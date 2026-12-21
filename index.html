@@ -4,7 +4,7 @@
   <!-- Config MUST load first: the whole page is rendered from window.SITE_CONFIG.
        Versioned (?v=) so config edits (e.g. new aliases) can't be served stale from
        browser/CDN cache — bump v on every config change. -->
-  <script src="config.js?v=24"></script>
+  <script src="config.js?v=25"></script>
 
   <!-- Link Runtime — the canonical owner of every outbound-navigation concern
        (destination validation, attribution, age-gate continuation, embedded-browser
@@ -106,7 +106,7 @@
       --lb-btn-min-h: 56px;
       --lb-btn-pad-y: 12px;
       --lb-btn-pad-x: 22px;
-      --lb-btn-font: clamp(19px, 2.5vw, 25px);
+      --lb-btn-font: var(--lb-btn-font-desktop, clamp(19px, 2.5vw, 25px));
       --lb-btn-weight: 500;
       --lb-gap-bio: 22px;
       --lb-gap-socials: 44px;
@@ -282,6 +282,17 @@
       text-shadow: var(--lb-name-shadow, 0 4px 18px rgba(0,0,0,0.24));
     }
 
+    /* Image wordmark variant of the name (CONFIG.nameImage). */
+    .name--mark { line-height: 0; }
+    .name-mark {
+      display: block;
+      width: var(--lb-mark-w, 320px);
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      filter: var(--lb-mark-shadow, none);
+    }
+
     .bio-text {
       width: 72%;
       margin: 6px 0 var(--lb-gap-bio);
@@ -317,7 +328,8 @@
   color: var(--lb-text);
   text-decoration: none;
   font-size: var(--lb-social-font, 14px);
-  font-weight: 700;
+  font-weight: var(--lb-social-weight, 700);
+  text-transform: var(--lb-social-transform, none);
   letter-spacing: var(--lb-social-tracking, -0.03em);
   text-shadow: var(--lb-social-shadow, 0 3px 8px rgba(0,0,0,0.45));
   opacity: 1;
@@ -344,6 +356,16 @@
   transition-duration: 90ms;
 }
 
+.socials-sep {
+  color: var(--lb-text);
+  opacity: var(--lb-social-sep-opacity, 0.7);
+  font-size: var(--lb-social-font, 14px);
+  font-weight: var(--lb-social-sep-weight, 300);
+  user-select: none;
+  pointer-events: none;
+  text-shadow: var(--lb-social-shadow, 0 3px 8px rgba(0,0,0,0.45));
+}
+
 .socials svg {
   width: 23px;
   height: 23px;
@@ -363,8 +385,10 @@
       border-radius: var(--lb-radius);
       background: var(--lb-btn-bg);
       color: var(--lb-btn-text);
-      border: 1px solid var(--lb-btn-border);
+      border: var(--lb-btn-border-w, 1px) solid var(--lb-btn-border);
       max-width: 100%;
+      text-transform: var(--lb-btn-transform, none);
+      text-shadow: var(--lb-btn-text-shadow, none);
       box-shadow: var(--lb-btn-shadow, 0 12px 34px rgba(0,0,0,0.06));
       backdrop-filter: blur(var(--lb-glass-blur));
       -webkit-backdrop-filter: blur(var(--lb-glass-blur));
@@ -423,8 +447,9 @@
       margin: 0 var(--lb-tip-title-bleed, 0px) 11px;
       color: var(--lb-text);
       text-align: center;
-      font-size: 15px;
-      font-weight: 700;
+      font-size: var(--lb-tip-title-font, 15px);
+      font-weight: var(--lb-tip-title-weight, 700);
+      font-style: var(--lb-tip-title-style, inherit);
       letter-spacing: var(--lb-tip-title-tracking, normal);
       text-shadow: var(--lb-small-shadow);
     }
@@ -445,14 +470,16 @@
       border-radius: var(--lb-radius);
       background: var(--lb-btn-bg);
       color: var(--lb-btn-text);
-      border: 1px solid var(--lb-btn-border);
+      border: var(--lb-bubble-border-w, var(--lb-btn-border-w, 1px)) solid var(--lb-btn-border);
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       text-decoration: none;
       font-size: var(--lb-bubble-font, clamp(12.5px, 3.6vw, 14px));
-      font-weight: 700;
+      font-weight: var(--lb-bubble-weight, 700);
+      text-transform: var(--lb-bubble-transform, none);
+      text-shadow: var(--lb-btn-text-shadow, none);
       letter-spacing: var(--lb-bubble-tracking, normal);
       white-space: nowrap;
       padding: 9px var(--lb-bubble-pad-x, 10px);
@@ -493,10 +520,11 @@
       color: var(--lb-text);
       text-align: center;
       text-decoration: none;
-      font-family: var(--lb-font-utility, system-ui, sans-serif);
+      font-family: var(--lb-referral-font, var(--lb-font-utility, system-ui, sans-serif));
       font-style: normal;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: var(--lb-referral-size, 11px);
+      font-weight: var(--lb-referral-weight, 700);
+      text-transform: var(--lb-referral-transform, none);
       letter-spacing: var(--lb-referral-tracking, normal);
       text-shadow: var(--lb-small-shadow);
     }
@@ -1012,6 +1040,15 @@
     }
     function buildName() {
       if (!has(CONFIG.name)) return "";
+      // Optional wordmark image (e.g. a traced SVG). The <h1> keeps the name
+      // as alt text, so screen readers and search still read the name.
+      var mark = CONFIG.nameImage;
+      var src = mark && (typeof mark === "string" ? mark : mark.src);
+      if (has(src)) {
+        var alt = (mark && has(mark.alt)) ? mark.alt : CONFIG.name;
+        return '<h1 class="name name--mark" data-lb-component="name"><img class="name-mark" src="' +
+          esc(src) + '" alt="' + esc(alt) + '" decoding="async" fetchpriority="high" /></h1>';
+      }
       return '<h1 class="name" data-lb-component="name">' + esc(CONFIG.name) + '</h1>';
     }
     function buildBio() {
@@ -1032,7 +1069,9 @@
         var id = s.id || s.platform || slug(disp) || ("social-" + i);
         return '<a data-lb-id="' + esc(id) + '" data-lb-platform="' + esc(s.platform || "") + '" href="' +
           esc(s.href) + '" target="_blank" aria-label="' + esc(aria) + '">' + esc(disp) + '</a>';
-      }).join("\n  ");
+      }).join(has(CONFIG.socialSeparator)
+        ? '\n  <span class="socials-sep" aria-hidden="true">' + esc(CONFIG.socialSeparator) + '</span>\n  '
+        : "\n  ");
       return '<nav class="socials" data-lb-component="socials">\n  ' + inner + '\n</nav>';
     }
     function buildLinks() {
