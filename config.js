@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
 
   /* Browser tab title + <h1> name (omit either to hide it) */
   pageTitle: "kendel kay",
-  name: "kendel kay",
+  name: "Kendel Kay",
 
   /* Funnel type: "exclusive" (NSFW, age-gated) or "clean" (SFW).
      "clean" structurally disables the age gate no matter what links request. */
@@ -32,13 +32,15 @@ window.SITE_CONFIG = {
              buttonBorder, accent, accentText
      font:   { family, weights }   (loaded from Google Fonts)
      emojiSet: name of the emoji personality used below (metadata for tooling) */
-  /* Branding: Poppins stays on the controls and supporting copy. The name uses
-     Parisienne as a soft handwritten signature: romantic and clearly cursive,
-     while remaining legible over the moving hero on narrow phones. */
+  /* Editorial romance: a sweeping display script for Kendel's name, paired
+     with a restrained high-contrast italic for every supporting label. */
   theme: {
     font: {
-      weights: "300;400;500;600;700;800",
-      display: "Parisienne",
+      family: "Cormorant Garamond",
+      weights: "400;500;600;700",
+      italics: true,
+      style: "italic",
+      display: "Pinyon Script",
       displayWeights: "400",
     },
     /* All six white buttons (4 main CTAs + 2 tip bubbles) share one 70%
@@ -50,10 +52,16 @@ window.SITE_CONFIG = {
       buttonBgHover: "rgba(255,241,247,0.72)",
     },
     vars: {
-      "--lb-name-size": "min(96px, max(64px, 12vw), 17vw)",
+      "--lb-name-size": "clamp(72px, 19vw, 98px)",
       "--lb-name-weight": "400",
-      "--lb-name-tracking": "-0.035em",
-      "--lb-name-lh": "1.08",
+      "--lb-name-tracking": "-0.018em",
+      "--lb-name-lh": "1.02",
+      "--lb-name-style": "normal",
+      "--lb-btn-tracking": "0.045em",
+      "--lb-social-tracking": "0.22em",
+      "--lb-tip-title-tracking": "0.035em",
+      "--lb-bubble-tracking": "0.025em",
+      "--lb-referral-tracking": "0.06em",
       /* Blush glow (#F5A6CB) on hover / press, buttons + tip bubbles. Diffused
          shadow only: no outline, no pulse, nothing at rest. Fades in 220ms,
          out 320ms; press is a brief, slightly stronger glow + tiny scale. */
@@ -147,10 +155,10 @@ window.SITE_CONFIG = {
       "--lb-legal-color": "rgba(255,255,255,0.60)",
       /* Phones only (<=700px): quieter lower-section type. The header (name,
          socials) and desktop/iPad are untouched; /yt has its own layout. */
-      "--lb-btn-font-mobile": "clamp(15.5px, 3.8vw, 16.5px)",
-      "--lb-tip-title-font-mobile": "clamp(12px, 2.85vw, 12.5px)",
-      "--lb-tip-title-lh-mobile": "20px",  /* = the 13px heading's line box, so nothing below moves */
-      "--lb-bubble-font-mobile": "clamp(12px, 2.95vw, 13px)",
+      "--lb-btn-font-mobile": "clamp(18px, 4.55vw, 20px)",
+      "--lb-tip-title-font-mobile": "clamp(15.5px, 3.8vw, 17px)",
+      "--lb-tip-title-lh-mobile": "22px",
+      "--lb-bubble-font-mobile": "clamp(14.5px, 3.55vw, 16px)",
       /* Equal-width capsules (Kendel's preference): all four main buttons share
          one width - 84% of the content column on phones, capped at 360px on
          wide screens - forming a centred column; labels stay centred inside.
@@ -191,7 +199,6 @@ window.SITE_CONFIG = {
   links: [
     { text: "my private world 💖",       href: "https://onlyfans.com/kendelkay",  ageGate: true },
     { text: "come say hi 🎀",            href: "https://fansly.com/KendelKayxo/", ageGate: true },
-    { text: "vlogs 🎥",                   href: "https://www.youtube.com/@kendelkay" },
     { text: "my amazon wishlist 💝",      href: "https://www.amazon.com/registries/gl/guest-view/15Q7J6COMX8AT" },
   ],
 
@@ -206,6 +213,10 @@ window.SITE_CONFIG = {
     ],
     referral: { text: "new to cash app? start here ✨", href: "https://cash.app/app/3ZGKCKCW" },
   },
+
+  /* Midnight attribution is intentionally dark until its destination is ready.
+     The component remains available in the engine for a future global relaunch. */
+  referralSignature: false,
 
   /* Footer links (omit to hide the footer) */
   footerLinks: [
