@@ -4,7 +4,7 @@
   <!-- Config MUST load first: the whole page is rendered from window.SITE_CONFIG.
        Versioned (?v=) so config edits (e.g. new aliases) can't be served stale from
        browser/CDN cache — bump v on every config change. -->
-  <script src="config.js?v=26"></script>
+  <script src="config.js?v=27"></script>
 
   <!-- Link Runtime — the canonical owner of every outbound-navigation concern
        (destination validation, attribution, age-gate continuation, embedded-browser
@@ -620,6 +620,11 @@
       background: color-mix(in srgb, currentColor 7%, transparent);
     }
     .lb-refsig-capsule:hover .lb-refsig-mark { opacity: 0.85; }
+    .lb-refsig-capsule--static,
+    .lb-refsig-capsule--static:hover {
+      transform: none;
+      cursor: default;
+    }
 
     /* Reflective light sweep — a narrow, soft, blurred band, brighter at its
        centre. It travels left→right once (JS-triggered on a randomised 8–12s
@@ -710,6 +715,11 @@
       .avatar { width: 92px; height: 92px; }
       .bio-text { width: 100%; }
       .socials { gap: var(--lb-social-gap, 14px); }
+      .socials a {
+        font-size: var(--lb-social-font-mobile, var(--lb-social-font, 14px));
+        letter-spacing: var(--lb-social-tracking-mobile, var(--lb-social-tracking, -0.03em));
+        padding-inline: var(--lb-social-pad-x-mobile, var(--lb-social-pad-x, 0px));
+      }
       .button {
         width: var(--lb-btn-width-mobile, var(--lb-btn-width, 86%));
         padding-inline: var(--lb-btn-pad-x-mobile, var(--lb-btn-pad-x));
@@ -724,6 +734,10 @@
       .matcha-card { width: 86%; }
       .matcha-title { font-size: var(--lb-tip-title-font-mobile, 13px); line-height: var(--lb-tip-title-lh-mobile, normal); }
       .matcha-bubble { font-size: var(--lb-bubble-font-mobile, var(--lb-bubble-font, clamp(12.5px, 3.6vw, 14px))); }
+      .cash-referral {
+        font-size: var(--lb-referral-size-mobile, var(--lb-referral-size, 11px));
+        letter-spacing: var(--lb-referral-tracking-mobile, var(--lb-referral-tracking, normal));
+      }
       .newsletter { width: 86%; }
       .custom-section { width: 86%; }
       .lb-spacer { min-height: var(--lb-spacer-min-mobile, var(--lb-spacer-min, 0px)); }
@@ -1187,16 +1201,23 @@
       params.push("utm_medium=referral");
       params.push("utm_campaign=" + encodeURIComponent(has(opt.campaign) ? opt.campaign : "midnight_signature"));
       var href = base + (base.indexOf("?") >= 0 ? "&" : "?") + params.join("&");
+      var clickable = opt.clickable !== false;
 
       var spark = '<span class="lb-refsig-spark" aria-hidden="true">' +
         '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2l1.7 5.6 5.6 1.7-5.6 1.7L12 17.8l-1.7-5.6L4.7 10.5l5.6-1.7z"/></svg></span>';
 
-      return '<div class="lb-refsig" data-lb-component="referralSignature">' +
-        '<div class="lb-refsig-capsule">' +
-          '<span class="lb-refsig-sheen" aria-hidden="true"></span>' +
-          '<a class="lb-refsig-mark" data-lb-id="referral-signature" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
+      var mark = clickable
+        ? '<a class="lb-refsig-mark" data-lb-id="referral-signature" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
             spark + '<span>' + esc(by) + '</span>' +
-          '</a>' +
+          '</a>'
+        : '<span class="lb-refsig-mark" data-lb-id="referral-signature" aria-label="' + esc(by) + '">' +
+            spark + '<span>' + esc(by) + '</span>' +
+          '</span>';
+
+      return '<div class="lb-refsig" data-lb-component="referralSignature">' +
+        '<div class="lb-refsig-capsule' + (clickable ? '' : ' lb-refsig-capsule--static') + '">' +
+          '<span class="lb-refsig-sheen" aria-hidden="true"></span>' +
+          mark +
         '</div>' +
       '</div>';
     }

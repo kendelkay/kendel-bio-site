@@ -22,8 +22,8 @@ window.SITE_CONFIG = {
   /* Wordmark traced as a vector from the Founder-supplied reference (the
      typeface could not be identified). Alt text keeps the name accessible. */
   nameImage: { src: "kendel-wordmark.svg?v=1", alt: "Kendel Kay" },
-  /* Decorative "|" between social labels (aria-hidden, outside tap areas). */
-  socialSeparator: "|",
+  /* Keep the label row clean; spacing replaces the former heavy pipe dividers. */
+  socialSeparator: "",
 
   /* Funnel type: "exclusive" (NSFW, age-gated) or "clean" (SFW).
      "clean" structurally disables the age gate no matter what links request. */
@@ -62,7 +62,7 @@ window.SITE_CONFIG = {
       /* Wordmark: ~80% of a phone's width (352px on a 440px iPhone, as in
          the reference), capped on large screens. */
       "--lb-mark-w": "min(80vw, 520px)",
-      "--lb-mark-shadow": "drop-shadow(0 1px 6px rgba(0,0,0,0.22))",
+      "--lb-mark-shadow": "drop-shadow(0 1px 6px rgba(0,0,0,0.22)) drop-shadow(0 0 8px rgba(255,34,166,0.66)) drop-shadow(0 0 26px rgba(255,34,166,0.38))",
       /* Social row: small uppercase serif, wide tracking, "IG | X | TT | SC". */
       "--lb-social-weight": "500",
       "--lb-social-transform": "uppercase",
@@ -119,8 +119,11 @@ window.SITE_CONFIG = {
          overhangs the 21px row (-11.5px block margins): header layout and
          everything below it stay exactly where they were. */
       "--lb-social-font": "13px",
+      "--lb-social-font-mobile": "10.5px",
+      "--lb-social-tracking-mobile": "0.18em",
       "--lb-social-gap": "0px",
       "--lb-social-pad-x": "16.5px",
+      "--lb-social-pad-x-mobile": "8px",
       "--lb-social-hit": "44px",
       "--lb-social-mb": "-11.5px",
       /* Tip heading may span the full content column (the card is 86% wide on
@@ -181,9 +184,11 @@ window.SITE_CONFIG = {
       /* Phones only (<=700px): quieter lower-section type. The header (name,
          socials) and desktop/iPad are untouched; /yt has its own layout. */
       "--lb-btn-font-mobile": "clamp(13px, 3.4vw, 15px)",
-      "--lb-tip-title-font-mobile": "clamp(16.5px, 4.3vw, 19px)",
-      "--lb-tip-title-lh-mobile": "24px",
+      "--lb-tip-title-font-mobile": "clamp(13px, 3.5vw, 15px)",
+      "--lb-tip-title-lh-mobile": "18px",
       "--lb-bubble-font-mobile": "clamp(10px, 2.8vw, 12.5px)",
+      "--lb-referral-size-mobile": "7px",
+      "--lb-referral-tracking-mobile": "0.18em",
       /* Reference proportions on every screen: 54px capsules, 19px button
          type and a 20px italic tagline on desktop/iPad. */
       "--lb-btn-min-h": "54px",
@@ -209,6 +214,13 @@ window.SITE_CONFIG = {
       "--lb-pay-display": "flex",
       "--lb-pay-bleed": "-8.14%",  /* same gutter allowance as the tip heading */
       "--lb-bubble-pad-x": "clamp(8px, calc(4.4vw - 8px), 16px)",
+      /* Permanent, non-clickable Midnight signature — same scale as Lexis. */
+      "--lb-refsig-mt": "5px",
+      "--lb-refsig-pb": "2px",
+      "--lb-refsig-pad": "3px 7px 2px",
+      "--lb-refsig-gap": "3px",
+      "--lb-refsig-font": "5px",
+      "--lb-refsig-spark": "5px",
     },
     order: ["name", "socials", "spacer", "cta", "tipCard", "custom", "footer"],
   },
@@ -245,9 +257,12 @@ window.SITE_CONFIG = {
     referral: { text: "new to cash app? start here ✨", href: "https://cash.app/app/3ZGKCKCW" },
   },
 
-  /* Midnight attribution is intentionally dark until its destination is ready.
-     The component remains available in the engine for a future global relaunch. */
-  referralSignature: false,
+  /* Permanent visual signature; intentionally non-clickable until activated. */
+  referralSignature: {
+    enabled: true,
+    poweredBy: "Powered by Midnight",
+    clickable: false,
+  },
 
   /* Footer links (omit to hide the footer) */
   footerLinks: [
