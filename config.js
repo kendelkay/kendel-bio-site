@@ -172,7 +172,7 @@ window.SITE_CONFIG = {
          lower with ~34px of air above it, page height and every element
          above it unchanged. Midnight's bottom clearance = page padding
          (>= device safe area). */
-      "--lb-footer-pt": "33px",
+      "--lb-footer-pt": "18px",
       "--lb-footer-pb": "4px",
       "--lb-refsig-mt": "7px",
       "--lb-refsig-pb": "0px",
@@ -180,7 +180,8 @@ window.SITE_CONFIG = {
          text), Founder choice: quieter than the buttons. Same size, spacing
          and shadow; Powered by Midnight unchanged. Readability over the
          bright footage relies on the existing text shadow. */
-      "--lb-legal-color": "rgba(255,255,255,0.60)",
+      "--lb-legal-color": "rgba(255,255,255,0.52)",
+      "--lb-legal-font": "8px",
       /* Phones only (<=700px): quieter lower-section type. The header (name,
          socials) and desktop/iPad are untouched; /yt has its own layout. */
       "--lb-btn-font-mobile": "clamp(13px, 3.4vw, 15px)",
