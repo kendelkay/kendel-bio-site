@@ -62,7 +62,7 @@ window.SITE_CONFIG = {
       /* Wordmark: ~80% of a phone's width (352px on a 440px iPhone, as in
          the reference), capped on large screens. */
       "--lb-mark-w": "min(80vw, 520px)",
-      "--lb-mark-shadow": "drop-shadow(0 1px 6px rgba(0,0,0,0.22)) drop-shadow(0 0 8px rgba(255,34,166,0.66)) drop-shadow(0 0 26px rgba(255,34,166,0.38))",
+      "--lb-mark-shadow": "drop-shadow(0 1px 6px rgba(0,0,0,0.22)) drop-shadow(0 0 8px rgba(255,34,166,0.33)) drop-shadow(0 0 26px rgba(255,34,166,0.19))",
       /* Social row: small uppercase serif, wide tracking, "IG | X | TT | SC". */
       "--lb-social-weight": "500",
       "--lb-social-transform": "uppercase",
