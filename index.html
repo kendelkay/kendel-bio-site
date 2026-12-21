@@ -4,7 +4,7 @@
   <!-- Config MUST load first: the whole page is rendered from window.SITE_CONFIG.
        Versioned (?v=) so config edits (e.g. new aliases) can't be served stale from
        browser/CDN cache — bump v on every config change. -->
-  <script src="config.js?v=22"></script>
+  <script src="config.js?v=24"></script>
 
   <!-- Link Runtime — the canonical owner of every outbound-navigation concern
        (destination validation, attribution, age-gate continuation, embedded-browser
@@ -34,25 +34,41 @@
         })(window, document, 'script', 'dataLayer', CFG.gtmId);
       }
 
-      function loadFont(family, weights) {
+      function loadFont(family, weights, includeItalic) {
         var link = document.createElement('link');
+        var list = weights || '400;500;600;700;800';
+        var axis = ':wght@' + list;
+        if (includeItalic) {
+          var vals = list.split(';');
+          axis = ':ital,wght@' +
+            vals.map(function (w) { return '0,' + w; })
+              .concat(vals.map(function (w) { return '1,' + w; }))
+              .join(';');
+        }
         link.rel = 'stylesheet';
         link.href = 'https://fonts.googleapis.com/css2?family=' +
-          encodeURIComponent(family).replace(/%20/g, '+') + ':wght@' +
-          (weights || '400;500;600;700;800') + '&display=swap';
+          encodeURIComponent(family).replace(/%20/g, '+') + axis + '&display=swap';
         document.head.appendChild(link);
       }
       var fam = font.family || 'Poppins';
-      loadFont(fam, font.weights);
+      loadFont(fam, font.weights, font.italics === true);
       if (font.family) {
         document.documentElement.style.setProperty(
           '--lb-font', '"' + fam + '", system-ui, -apple-system, BlinkMacSystemFont, sans-serif');
       }
+      if (font.style) {
+        document.documentElement.style.setProperty('--lb-font-style', font.style);
+      }
       // Optional display/headline font (editorial art direction). Falls back to
       // the body font, so pages without it are unchanged.
       if (font.display) {
-        loadFont(font.display, font.displayWeights || '400;600;700;800;900');
+        loadFont(font.display, font.displayWeights || '400;600;700;800;900', font.displayItalics === true);
         document.documentElement.style.setProperty('--lb-font-display', '"' + font.display + '", var(--lb-font)');
+      }
+      // Neutral utility type for platform-level copy (legal, referral helpers).
+      if (font.utility) {
+        loadFont(font.utility, font.utilityWeights || '400;500;600;700', false);
+        document.documentElement.style.setProperty('--lb-font-utility', '"' + font.utility + '", system-ui, sans-serif');
       }
     })();
   </script>
@@ -180,6 +196,7 @@
       margin: 0;
       min-height: 100%;
       font-family: var(--lb-font);
+      font-style: var(--lb-font-style, normal);
       background: var(--lb-body);
       overflow-x: hidden;
     }
@@ -256,6 +273,7 @@
       margin: var(--lb-name-mt, 12px) 0 4px;
       color: var(--lb-text);
       font-family: var(--lb-font-display, var(--lb-font));
+      font-style: var(--lb-name-style, normal);
       font-size: var(--lb-name-size);
       line-height: var(--lb-name-lh, 0.95);
       font-weight: var(--lb-name-weight);
@@ -300,7 +318,7 @@
   text-decoration: none;
   font-size: var(--lb-social-font, 14px);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: var(--lb-social-tracking, -0.03em);
   text-shadow: var(--lb-social-shadow, 0 3px 8px rgba(0,0,0,0.45));
   opacity: 1;
   -webkit-tap-highlight-color: transparent;
@@ -358,7 +376,7 @@
       text-decoration: none;
       font-size: var(--lb-btn-font);
       font-weight: var(--lb-btn-weight);
-      letter-spacing: -0.035em;
+      letter-spacing: var(--lb-btn-tracking, -0.035em);
       padding: var(--lb-btn-pad-y) var(--lb-btn-pad-x);
       /* Base-state duration = the fade-OUT after hover/press ends. */
       transition: transform var(--lb-anim-out, var(--lb-anim)) var(--lb-ease, ease),
@@ -407,6 +425,7 @@
       text-align: center;
       font-size: 15px;
       font-weight: 700;
+      letter-spacing: var(--lb-tip-title-tracking, normal);
       text-shadow: var(--lb-small-shadow);
     }
 
@@ -434,6 +453,7 @@
       text-decoration: none;
       font-size: var(--lb-bubble-font, clamp(12.5px, 3.6vw, 14px));
       font-weight: 700;
+      letter-spacing: var(--lb-bubble-tracking, normal);
       white-space: nowrap;
       padding: 9px var(--lb-bubble-pad-x, 10px);
       box-shadow: var(--lb-bubble-shadow, 0 8px 18px rgba(0,0,0,0.08));
@@ -473,8 +493,11 @@
       color: var(--lb-text);
       text-align: center;
       text-decoration: none;
+      font-family: var(--lb-font-utility, system-ui, sans-serif);
+      font-style: normal;
       font-size: 11px;
       font-weight: 700;
+      letter-spacing: var(--lb-referral-tracking, normal);
       text-shadow: var(--lb-small-shadow);
     }
 
@@ -509,6 +532,8 @@
       padding-top: var(--lb-footer-pt, 34px);
       padding-bottom: var(--lb-footer-pb, 8px);
       display: flex;
+      font-family: var(--lb-font-utility, system-ui, sans-serif);
+      font-style: normal;
       justify-content: center;
       gap: 8px;
       color: var(--lb-text-muted);
