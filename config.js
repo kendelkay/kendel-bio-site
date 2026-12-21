@@ -42,6 +42,8 @@ window.SITE_CONFIG = {
       style: "italic",
       display: "Pinyon Script",
       displayWeights: "400",
+      utility: "Poppins",
+      utilityWeights: "400;500;600;700",
     },
     /* All six white buttons (4 main CTAs + 2 tip bubbles) share one 70%
        opaque fill (engine default 94%), Founder choice. Fill only: text,
@@ -208,7 +210,7 @@ window.SITE_CONFIG = {
   tipCard: {
     title: "make my day a little sweeter?",
     bubbles: [
-      { text: "$15 matcha 🤍",  href: "https://cash.app/$kendelkay/15" },
+      { text: "spoil me with matcha 🤍", href: "https://cash.app/$kendelkay/15" },
       { text: "make me blush ☺️", href: "https://cash.app/$kendelkay" },
     ],
     referral: { text: "new to cash app? start here ✨", href: "https://cash.app/app/3ZGKCKCW" },
