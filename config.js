@@ -72,14 +72,14 @@ window.SITE_CONFIG = {
       "--lb-social-shadow": "0 1px 4px rgba(0,0,0,0.35)",
       /* Buttons + bubbles: uppercase serif, generous tracking, thin outline. */
       "--lb-btn-weight": "500",
-      "--lb-btn-transform": "uppercase",
+      "--lb-btn-transform": "lowercase",
       "--lb-btn-tracking": "0.16em",
       "--lb-btn-border-w": "1.5px",
       "--lb-btn-shadow": "none",
       "--lb-btn-text-shadow": "0 1px 3px rgba(0,0,0,0.28)",
       "--lb-glass-blur": "6px",
       "--lb-bubble-weight": "500",
-      "--lb-bubble-transform": "uppercase",
+      "--lb-bubble-transform": "lowercase",
       "--lb-bubble-tracking": "0.1em",
       "--lb-bubble-shadow": "none",
       /* Tagline: delicate lowercase serif italic. */
