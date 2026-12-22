@@ -286,7 +286,6 @@ window.SITE_CONFIG = {
     "/xx":       "x_bykendelkay",
     "/tt":       "tiktok_kendelkay",
     "/yt":       "youtube_kendelkay",
-    "/__":       "instagram_kendelkay_dunder",
 
     /* Rotation set — new public aliases (same attribution src preserved).
        Additive: the originals above stay live during the grace window. */
