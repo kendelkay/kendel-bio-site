@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/__",
+      "destination": "/blank.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
